@@ -1,6 +1,6 @@
 bot_state = {
     "enabled": False,
-    "mode": "scanner_auto",   # scanner_only / scanner_auto
+    "mode": "scanner_auto",
     "interval": "5m",
     "risk_pct": 1.0,
     "capital_usdt": 1000.0,
@@ -18,11 +18,6 @@ bot_state = {
         "ETHUSDT",
         "BNBUSDT",
         "SOLUSDT",
-        "XRPUSDT",
-        "DOGEUSDT",
-        "ADAUSDT",
-        "LINKUSDT",
-        "AVAXUSDT",
-        "TRXUSDT",
+        "XRPUSDT"
     ],
 }
