@@ -1,21 +1,29 @@
 import asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from app.api.routes_bot import router as bot_router
-from app.services.market_stream import market_ws_loop
+from app.routes import router
+from app.market_stream import scanner_loop
 
-ws_task = None
+scanner_task = None
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    global ws_task
-    ws_task = asyncio.create_task(market_ws_loop())
+    global scanner_task
+    scanner_task = asyncio.create_task(scanner_loop())
     yield
-    if ws_task:
-        ws_task.cancel()
+    if scanner_task:
+        scanner_task.cancel()
 
-app = FastAPI(title="Standalone Auto Trading Bot", lifespan=lifespan)
-app.include_router(bot_router)
+
+app = FastAPI(title="Crypto AutoBot Backend", lifespan=lifespan)
+app.include_router(router)
+
+
+@app.get("/")
+async def root():
+    return {"ok": True, "message": "Crypto autobot backend is running"}
+
 
 @app.get("/health")
 async def health():
